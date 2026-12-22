@@ -398,7 +398,13 @@
                   <option value="11">dic</option>
                 </select>
               </span>
-              <input type="text" placeholder="🌝" [value]="item.emoji" class="emoji" (input)="saveMoonEventEmoji($event.target.value, item)" />
+              <select class="select-moon" [value]="item.emoji" (change)="saveMoonEventEmoji($any($event.target).value, item)">
+                <option value="" disabled selected hidden>❓</option>
+                <option value="🌑">🌑</option>
+                <option value="🌓">🌓</option>
+                <option value="🌗">🌗</option>
+                <option value="🌕">🌕</option>
+              </select>
               <div class="name"><!-- mock element to take space --></div>
               <svg appPlusSvg [color]="'#d2322d'" (click)="removeMoonEvent(item)"></svg>
             </li>

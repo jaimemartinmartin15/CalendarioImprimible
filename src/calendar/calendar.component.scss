@@ -268,6 +268,13 @@
     }
   }
 
+  .select-moon {
+    appearance: none;
+    padding: 6px 3px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 4px;
+  }
+
   .name {
     flex-grow: 1;
     margin: 0 10px;
