@@ -4,7 +4,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { CollapsibleModule, intervalArray, MONTHS } from "@jaimemartinmartin15/jei-devkit-angular-shared";
 import { ChevronSvgComponent } from "../svg-output/chevron.component";
 import { PlusSvgComponent } from "../svg-output/plus.component";
-import { CalendarEvent, CalendarPage, DayBox, HolidayEvent, PersonalEvent, Week } from "./models";
+import { CalendarEvent, CalendarPage, DayBox, HolidayEvent, MoonEvent, MoonString, PersonalEvent, Week } from "./models";
 
 //#region utils
 const LOCAL_STORAGE_PREFIX = "calendario-imprimible";
@@ -12,6 +12,7 @@ const LOCAL_STORAGE_KEYS = {
   HOLIDAY_EVENTS: `${LOCAL_STORAGE_PREFIX}:holiday-events`,
   PERSONAL_EVENTS: `${LOCAL_STORAGE_PREFIX}:personal-events`,
   CALENDAR_EVENTS: `${LOCAL_STORAGE_PREFIX}:calendar-events`,
+  MOON_EVENTS: `${LOCAL_STORAGE_PREFIX}:moon-events`,
 };
 
 const dateSorter = (a: { day: number; month: number }, b: { day: number; month: number }) => {
@@ -39,6 +40,8 @@ export class CalendarComponent implements OnInit {
   public personalListIsExpanded: boolean = true;
   public calendarEvents: CalendarEvent[] = [];
   public calendarListIsExpanded: boolean = true;
+  public moonEvents: MoonEvent[] = [];
+  public moonListIsExpanded: boolean = false;
 
   public calendar: CalendarPage[];
 
@@ -83,6 +86,7 @@ export class CalendarComponent implements OnInit {
     this.holidayEvents = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.HOLIDAY_EVENTS) ?? "[]");
     this.personalEvents = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.PERSONAL_EVENTS) ?? "[]");
     this.calendarEvents = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.CALENDAR_EVENTS) ?? "[]");
+    this.moonEvents = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.MOON_EVENTS) ?? "[]");
   }
 
   private getMonthName(month: number): string {
@@ -140,7 +144,8 @@ export class CalendarComponent implements OnInit {
           isSunday: day === 6,
           holidays: this.holidayEvents.filter((e) => e.month === month && e.day === dayNumber && !isOtherMonth),
           personalEvents: this.personalEvents.filter((e) => e.month === month && e.day === dayNumber && !isOtherMonth),
-          calendarEvents: this.calendarEvents.filter((m) => m.month === month && m.day === dayNumber && !isOtherMonth),
+          calendarEvents: this.calendarEvents.filter((e) => e.month === month && e.day === dayNumber && !isOtherMonth),
+          moonEvents: this.moonEvents.filter((e) => e.month === month && e.day === dayNumber && !isOtherMonth),
         };
         week.days.push(dayData);
       }
@@ -259,6 +264,39 @@ export class CalendarComponent implements OnInit {
   public removeCalendarEvent(item: CalendarEvent): void {
     this.calendarEvents.splice(this.calendarEvents.indexOf(item), 1);
     localStorage.setItem(LOCAL_STORAGE_KEYS.CALENDAR_EVENTS, JSON.stringify(this.calendarEvents));
+    this.updateView();
+  }
+  //#endregion
+
+  //#region moon
+  public addNewMoonEvent(): void {
+    this.moonEvents.unshift({ month: 0, day: 1, emoji: "" as MoonString });
+    localStorage.setItem(LOCAL_STORAGE_KEYS.MOON_EVENTS, JSON.stringify(this.moonEvents));
+    this.updateView();
+  }
+
+  public saveMoonEventDay(newValue: number, item: MoonEvent): void {
+    item.day = +newValue;
+    this.moonEvents = this.moonEvents.sort(dateSorter);
+    localStorage.setItem(LOCAL_STORAGE_KEYS.MOON_EVENTS, JSON.stringify(this.moonEvents));
+    this.updateView();
+  }
+  public saveMoonEventMonth(newValue: number, item: MoonEvent): void {
+    item.month = +newValue;
+    this.moonEvents = this.moonEvents.sort(dateSorter);
+    localStorage.setItem(LOCAL_STORAGE_KEYS.MOON_EVENTS, JSON.stringify(this.moonEvents));
+    this.updateView();
+  }
+
+  public saveMoonEventEmoji(newValue: string, item: MoonEvent): void {
+    item.emoji = newValue as MoonString;
+    localStorage.setItem(LOCAL_STORAGE_KEYS.MOON_EVENTS, JSON.stringify(this.moonEvents));
+    this.updateView();
+  }
+
+  public removeMoonEvent(item: MoonEvent): void {
+    this.moonEvents.splice(this.moonEvents.indexOf(item), 1);
+    localStorage.setItem(LOCAL_STORAGE_KEYS.MOON_EVENTS, JSON.stringify(this.moonEvents));
     this.updateView();
   }
   //#endregion

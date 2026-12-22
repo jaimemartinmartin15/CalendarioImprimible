@@ -17,6 +17,14 @@ export interface CalendarEvent {
   emoji: string;
 }
 
+export type MoonString = "🌑" | "🌓" | "🌕" | "🌗";
+
+export interface MoonEvent {
+  month: number;
+  day: number;
+  emoji: MoonString;
+}
+
 interface MiniMonth {
   days: number[];
   month: number;
@@ -35,6 +43,7 @@ export interface DayBox {
   holidays: HolidayEvent[];
   personalEvents: PersonalEvent[];
   calendarEvents: CalendarEvent[];
+  moonEvents: MoonEvent[];
 }
 
 export interface Week {
