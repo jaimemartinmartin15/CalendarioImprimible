@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.1.0
+
+- Add two new lists: 'moon phases' and 'birthdays'.
+
 ## 1.0.1
 
 - Fix printer margins.

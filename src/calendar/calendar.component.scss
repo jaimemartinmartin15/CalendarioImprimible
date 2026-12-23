@@ -140,6 +140,7 @@
     &--holiday {
       background-color: var(--color-bg-yellow);
       color: var(--color-yellow-dark);
+      border: 2px solid var(--color-yellow-dark);
     }
 
     .box-top {
@@ -268,6 +269,14 @@
     }
   }
 
+  .select-moon {
+    appearance: none;
+    padding: 6px 3px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 4px;
+    margin: 0 0 0 10px;
+  }
+
   .name {
     flex-grow: 1;
     margin: 0 10px;
@@ -288,6 +297,7 @@
       }
     }
 
+    &.birthday,
     &.personal {
       color: var(--color-black);
 

@@ -11,10 +11,20 @@ export interface PersonalEvent {
   name: string;
 }
 
+export interface BirthdayEvent extends PersonalEvent {}
+
 export interface CalendarEvent {
   month: number;
   day: number;
   emoji: string;
+}
+
+export type MoonString = "🌑" | "🌓" | "🌕" | "🌗";
+
+export interface MoonEvent {
+  month: number;
+  day: number;
+  emoji: MoonString;
 }
 
 interface MiniMonth {
@@ -34,7 +44,9 @@ export interface DayBox {
 
   holidays: HolidayEvent[];
   personalEvents: PersonalEvent[];
+  birthdayEvents: BirthdayEvent[];
   calendarEvents: CalendarEvent[];
+  moonEvents: MoonEvent[];
 }
 
 export interface Week {
