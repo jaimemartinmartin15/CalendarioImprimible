@@ -11,6 +11,8 @@ export interface PersonalEvent {
   name: string;
 }
 
+export interface BirthdayEvent extends PersonalEvent {}
+
 export interface CalendarEvent {
   month: number;
   day: number;
@@ -42,6 +44,7 @@ export interface DayBox {
 
   holidays: HolidayEvent[];
   personalEvents: PersonalEvent[];
+  birthdayEvents: BirthdayEvent[];
   calendarEvents: CalendarEvent[];
   moonEvents: MoonEvent[];
 }

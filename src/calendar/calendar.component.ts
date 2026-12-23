@@ -4,13 +4,14 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { CollapsibleModule, intervalArray, MONTHS } from "@jaimemartinmartin15/jei-devkit-angular-shared";
 import { ChevronSvgComponent } from "../svg-output/chevron.component";
 import { PlusSvgComponent } from "../svg-output/plus.component";
-import { CalendarEvent, CalendarPage, DayBox, HolidayEvent, MoonEvent, MoonString, PersonalEvent, Week } from "./models";
+import { BirthdayEvent, CalendarEvent, CalendarPage, DayBox, HolidayEvent, MoonEvent, MoonString, PersonalEvent, Week } from "./models";
 
 //#region utils
 const LOCAL_STORAGE_PREFIX = "calendario-imprimible";
 const LOCAL_STORAGE_KEYS = {
   HOLIDAY_EVENTS: `${LOCAL_STORAGE_PREFIX}:holiday-events`,
   PERSONAL_EVENTS: `${LOCAL_STORAGE_PREFIX}:personal-events`,
+  BIRTHDAY_EVENTS: `${LOCAL_STORAGE_PREFIX}:birthday-events`,
   CALENDAR_EVENTS: `${LOCAL_STORAGE_PREFIX}:calendar-events`,
   MOON_EVENTS: `${LOCAL_STORAGE_PREFIX}:moon-events`,
 };
@@ -38,6 +39,8 @@ export class CalendarComponent implements OnInit {
   public holidayListIsExpanded: boolean = true;
   public personalEvents: PersonalEvent[] = [];
   public personalListIsExpanded: boolean = true;
+  public birthdayEvents: PersonalEvent[] = [];
+  public birthdaysListIsExpanded: boolean = true;
   public calendarEvents: CalendarEvent[] = [];
   public calendarListIsExpanded: boolean = true;
   public moonEvents: MoonEvent[] = [];
@@ -85,6 +88,7 @@ export class CalendarComponent implements OnInit {
   private loadLocalStorage() {
     this.holidayEvents = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.HOLIDAY_EVENTS) ?? "[]");
     this.personalEvents = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.PERSONAL_EVENTS) ?? "[]");
+    this.birthdayEvents = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.BIRTHDAY_EVENTS) ?? "[]");
     this.calendarEvents = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.CALENDAR_EVENTS) ?? "[]");
     this.moonEvents = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.MOON_EVENTS) ?? "[]");
   }
@@ -144,6 +148,7 @@ export class CalendarComponent implements OnInit {
           isSunday: day === 6,
           holidays: this.holidayEvents.filter((e) => e.month === month && e.day === dayNumber && !isOtherMonth),
           personalEvents: this.personalEvents.filter((e) => e.month === month && e.day === dayNumber && !isOtherMonth),
+          birthdayEvents: this.birthdayEvents.filter((e) => e.month === month && e.day === dayNumber && !isOtherMonth),
           calendarEvents: this.calendarEvents.filter((e) => e.month === month && e.day === dayNumber && !isOtherMonth),
           moonEvents: this.moonEvents.filter((e) => e.month === month && e.day === dayNumber && !isOtherMonth),
         };
@@ -231,6 +236,45 @@ export class CalendarComponent implements OnInit {
   public removePersonalEvent(item: PersonalEvent): void {
     this.personalEvents.splice(this.personalEvents.indexOf(item), 1);
     localStorage.setItem(LOCAL_STORAGE_KEYS.PERSONAL_EVENTS, JSON.stringify(this.personalEvents));
+    this.updateView();
+  }
+  //#endregion
+
+  //#region birthday
+  public addNewBirthdayEvent(): void {
+    this.birthdayEvents.unshift({ month: 0, day: 1, emoji: "", name: "" });
+    localStorage.setItem(LOCAL_STORAGE_KEYS.BIRTHDAY_EVENTS, JSON.stringify(this.birthdayEvents));
+    this.updateView();
+  }
+
+  public saveBirthdayEventDay(newValue: number, item: BirthdayEvent): void {
+    item.day = +newValue;
+    this.birthdayEvents = this.birthdayEvents.sort(dateSorter);
+    localStorage.setItem(LOCAL_STORAGE_KEYS.BIRTHDAY_EVENTS, JSON.stringify(this.birthdayEvents));
+    this.updateView();
+  }
+  public saveBirthdayEventMonth(newValue: number, item: BirthdayEvent): void {
+    item.month = +newValue;
+    this.birthdayEvents = this.birthdayEvents.sort(dateSorter);
+    localStorage.setItem(LOCAL_STORAGE_KEYS.BIRTHDAY_EVENTS, JSON.stringify(this.birthdayEvents));
+    this.updateView();
+  }
+
+  public saveBirthdayEventEmoji(newValue: string, item: BirthdayEvent): void {
+    item.emoji = newValue;
+    localStorage.setItem(LOCAL_STORAGE_KEYS.BIRTHDAY_EVENTS, JSON.stringify(this.birthdayEvents));
+    this.updateView();
+  }
+
+  public saveBirthdayEventName(newValue: string, item: BirthdayEvent): void {
+    item.name = newValue;
+    localStorage.setItem(LOCAL_STORAGE_KEYS.BIRTHDAY_EVENTS, JSON.stringify(this.birthdayEvents));
+    this.updateView();
+  }
+
+  public removeBirthdayEvent(item: BirthdayEvent): void {
+    this.birthdayEvents.splice(this.birthdayEvents.indexOf(item), 1);
+    localStorage.setItem(LOCAL_STORAGE_KEYS.BIRTHDAY_EVENTS, JSON.stringify(this.birthdayEvents));
     this.updateView();
   }
   //#endregion
